@@ -123,7 +123,7 @@ export default function Home() {
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="py-20 md:py-32">
+        <section className="py-16 md:py-24">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
               Dapatkan Ringkasan Teks Apapun, Secepat Kilat.
