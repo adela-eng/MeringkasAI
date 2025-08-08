@@ -3,6 +3,7 @@
 import { generateContent } from '@/ai/flows/generate-content';
 import { z } from 'zod';
 import * as cheerio from 'cheerio';
+import pdf from 'pdf-parse';
 
 const SummarizeSchema = z.object({
   inputType: z.enum(['text', 'pdf', 'url']),
@@ -10,23 +11,48 @@ const SummarizeSchema = z.object({
   language: z.enum(["Indonesia", "Inggris", "Arab"]),
   summaryLength: z.string().transform(Number),
   text: z.string().optional(),
-  url: z.string().url({ message: "URL tidak valid." }).optional(),
+  url: z.string().optional(),
   file: z.instanceof(File).optional(),
-}).refine(data => {
-    if (data.inputType === 'text') {
-        return data.text && data.text.trim().length >= 50;
+}).superRefine((data, ctx) => {
+    switch (data.inputType) {
+        case 'text':
+            if (!data.text || data.text.trim().length < 50) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "Teks harus memiliki setidaknya 50 karakter.",
+                    path: ['text'],
+                });
+            }
+            break;
+        case 'url':
+            if (!data.url) {
+                 ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "URL tidak boleh kosong.",
+                    path: ['url'],
+                });
+                break;
+            }
+            try {
+                new URL(data.url);
+            } catch (error) {
+                 ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "URL tidak valid.",
+                    path: ['url'],
+                });
+            }
+            break;
+        case 'pdf':
+            if (!data.file || data.file.size === 0) {
+                 ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "Silakan unggah file PDF.",
+                    path: ['file'],
+                });
+            }
+            break;
     }
-    if (data.inputType === 'url') {
-        return data.url && data.url.trim().length > 0;
-    }
-    if (data.inputType === 'pdf') {
-        // Since PDF is disabled, we can return true or handle as needed
-        return true; 
-    }
-    return true;
-}, {
-    message: "Teks harus memiliki setidaknya 50 karakter.",
-    path: ['text'],
 });
 
 
@@ -56,8 +82,10 @@ async function getTextFromUrl(url: string): Promise<string> {
 }
 
 async function getTextFromPdf(file: File): Promise<string> {
-    // This feature is currently disabled.
-    return Promise.reject(new Error("Pemrosesan PDF saat ini tidak tersedia. Silakan gunakan input teks atau URL."));
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const data = await pdf(buffer);
+    return data.text;
 }
 
 export async function getSummary(formData: FormData): Promise<Result> {
@@ -91,7 +119,11 @@ export async function getSummary(formData: FormData): Promise<Result> {
         contentToProcess = text!;
         break;
       case 'pdf':
-         return { summary: null, error: 'Maaf, fitur unggah PDF sedang dalam perbaikan. Silakan gunakan input teks atau URL.', stats: null };
+         if (!file) {
+          return { summary: null, error: 'File PDF tidak ditemukan.', stats: null };
+        }
+        contentToProcess = await getTextFromPdf(file);
+        break;
       case 'url':
         if (!url) {
           return { summary: null, error: 'URL tidak ditemukan.', stats: null };
