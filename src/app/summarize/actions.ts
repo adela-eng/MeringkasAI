@@ -2,7 +2,6 @@
 
 import { generateContent } from '@/ai/flows/generate-content';
 import { z } from 'zod';
-import pdf from 'pdf-parse';
 import * as cheerio from 'cheerio';
 
 const SummarizeSchema = z.object({
@@ -35,10 +34,12 @@ async function getTextFromUrl(url: string): Promise<string> {
 }
 
 async function getTextFromPdf(file: File): Promise<string> {
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    const data = await pdf(buffer);
-    return data.text;
+    // Temporarily disabled to avoid the ENOENT error
+    // const arrayBuffer = await file.arrayBuffer();
+    // const buffer = Buffer.from(arrayBuffer);
+    // const data = await pdf(buffer);
+    // return data.text;
+    throw new Error("Pemrosesan PDF sedang dalam perbaikan. Silakan coba metode input lain.");
 }
 
 export async function getSummary(formData: FormData): Promise<Result> {
@@ -73,11 +74,7 @@ export async function getSummary(formData: FormData): Promise<Result> {
         contentToProcess = text;
         break;
       case 'pdf':
-        if (!file || file.size === 0) {
-          return { summary: null, error: 'File PDF tidak ditemukan atau kosong.' };
-        }
-        contentToProcess = await getTextFromPdf(file);
-        break;
+         return { summary: null, error: 'Maaf, fitur unggah PDF sedang dalam perbaikan. Silakan gunakan input teks atau URL.' };
       case 'url':
         if (!url) {
           return { summary: null, error: 'URL tidak ditemukan.' };

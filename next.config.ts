@@ -18,15 +18,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Mark 'pdf-parse' as an external package to be handled at runtime
-  // This is the definitive fix for the ENOENT error with Next.js/Turbopack
-  serverComponentsExternalPackages: ['pdf-parse'],
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-        config.externals.push('pdf-parse');
-    }
-    return config;
-  }
 };
 
 export default nextConfig;
