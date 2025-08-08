@@ -57,7 +57,7 @@ export default function SummarizePage() {
 
   const [outputType, setOutputType] = useState<OutputType>("Ringkas");
   const [language, setLanguage] = useState<Language>("Indonesia");
-  const [summaryLength, setSummaryLength] = useState([50]);
+  const [summaryLength, setSummaryLength] = useState([25]);
 
   const [summary, setSummary] = useState("");
   const [stats, setStats] = useState<{ originalWordCount: number, summaryWordCount: number, effectiveness: number } | null>(null);
@@ -94,6 +94,14 @@ export default function SummarizePage() {
       formData.append('summaryLength', String(summaryLength[0]));
 
       if (inputType === 'text') {
+        if (inputText.length < 50) {
+           toast({
+              variant: "destructive",
+              title: "Teks Terlalu Pendek",
+              description: "Input teks harus memiliki setidaknya 50 karakter.",
+            });
+            return;
+        }
         formData.append('text', inputText);
       } else if (inputType === 'url') {
         formData.append('url', inputUrl);
@@ -160,7 +168,7 @@ export default function SummarizePage() {
                 Input Anda
               </CardTitle>
               <CardDescription>
-                Pilih metode input, jenis output, dan bahasa.
+                Pilih metode input, jenis konteks, dan bahasa.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -225,7 +233,7 @@ export default function SummarizePage() {
                       <Label htmlFor="summary-length" className="font-semibold text-base">Intensitas Ringkasan</Label>
                       <span className="text-sm font-bold text-primary">{summaryLength[0]}%</span>
                     </div>
-                    <Slider id="summary-length" value={summaryLength} onValueChange={setSummaryLength} max={100} step={5} />
+                    <Slider id="summary-length" value={summaryLength} onValueChange={setSummaryLength} max={50} step={5} />
                     <div className="flex justify-between text-xs text-muted-foreground mt-1">
                       <span>Lebih Pendek</span>
                       <span>Lebih Panjang</span>
