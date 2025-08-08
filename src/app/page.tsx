@@ -117,7 +117,6 @@ export default function Home() {
           </nav>
           <div className="flex items-center space-x-4">
              <Button variant="ghost" asChild><Link href="#">Masuk</Link></Button>
-             <Button asChild><Link href="#">Daftar</Link></Button>
           </div>
         </div>
       </header>
