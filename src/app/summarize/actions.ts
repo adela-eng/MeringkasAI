@@ -73,8 +73,8 @@ export async function getSummary(formData: FormData): Promise<Result> {
         contentToProcess = text;
         break;
       case 'pdf':
-        if (!file) {
-          return { summary: null, error: 'File PDF tidak ditemukan.' };
+        if (!file || file.size === 0) {
+          return { summary: null, error: 'File PDF tidak ditemukan atau kosong.' };
         }
         contentToProcess = await getTextFromPdf(file);
         break;
