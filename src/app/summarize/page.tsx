@@ -93,36 +93,12 @@ export default function SummarizePage() {
       formData.append('language', language);
       formData.append('summaryLength', String(summaryLength[0]));
 
-
-      let hasInput = false;
-
       if (inputType === 'text') {
-        if (inputText.trim().length >= 50) {
-            formData.append('text', inputText);
-            hasInput = true;
-        } else {
-            toast({
-                variant: "destructive",
-                title: "Input Tidak Cukup",
-                description: "Teks harus memiliki setidaknya 50 karakter.",
-            });
-            return;
-        }
+        formData.append('text', inputText);
+      } else if (inputType === 'url') {
+        formData.append('url', inputUrl);
       } else if (inputType === 'pdf' && file) {
         formData.append('file', file);
-        hasInput = true;
-      } else if (inputType === 'url' && inputUrl.trim()) {
-        formData.append('url', inputUrl);
-        hasInput = true;
-      }
-
-      if (!hasInput) {
-        toast({
-          variant: "destructive",
-          title: "Input Tidak Ditemukan",
-          description: "Silakan masukkan teks, unggah PDF, atau berikan URL untuk diringkas.",
-        });
-        return;
       }
 
       setSummary(""); // Clear previous summary

@@ -5,56 +5,31 @@ import { z } from 'zod';
 import * as cheerio from 'cheerio';
 import pdf from 'pdf-parse';
 
-const SummarizeSchema = z.object({
-  inputType: z.enum(['text', 'pdf', 'url']),
+const TextSchema = z.object({
+  inputType: z.literal('text'),
+  text: z.string().min(50, { message: "Teks harus memiliki setidaknya 50 karakter." }),
+});
+
+const PdfSchema = z.object({
+  inputType: z.literal('pdf'),
+  file: z.instanceof(File, { message: "Silakan unggah file PDF." }).refine(file => file.size > 0, "File PDF tidak boleh kosong."),
+});
+
+const UrlSchema = z.object({
+  inputType: z.literal('url'),
+  url: z.string().url({ message: "URL tidak valid." }),
+});
+
+const BaseSchema = z.object({
   outputType: z.enum(["Ringkas", "Poin Penting", "Pertanyaan", "Ide Konten"]),
   language: z.enum(["Indonesia", "Inggris", "Arab"]),
   summaryLength: z.string().transform(Number),
-  text: z.string().optional(),
-  url: z.string().optional(),
-  file: z.instanceof(File).optional(),
-}).superRefine((data, ctx) => {
-    switch (data.inputType) {
-        case 'text':
-            if (!data.text || data.text.trim().length < 50) {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Teks harus memiliki setidaknya 50 karakter.",
-                    path: ['text'],
-                });
-            }
-            break;
-        case 'url':
-            if (!data.url) {
-                 ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "URL tidak boleh kosong.",
-                    path: ['url'],
-                });
-                break;
-            }
-            try {
-                new URL(data.url);
-            } catch (error) {
-                 ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "URL tidak valid.",
-                    path: ['url'],
-                });
-            }
-            break;
-        case 'pdf':
-            if (!data.file || data.file.size === 0) {
-                 ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Silakan unggah file PDF.",
-                    path: ['file'],
-                });
-            }
-            break;
-    }
 });
 
+const SummarizeSchema = z.intersection(
+  BaseSchema,
+  z.discriminatedUnion("inputType", [TextSchema, PdfSchema, UrlSchema])
+);
 
 type Result = {
   summary: string | null;
@@ -94,10 +69,16 @@ export async function getSummary(formData: FormData): Promise<Result> {
     outputType: formData.get('outputType'),
     language: formData.get('language'),
     summaryLength: formData.get('summaryLength'),
-    text: formData.get('text'),
-    url: formData.get('url'),
+    text: formData.get('text') || undefined,
+    url: formData.get('url') || undefined,
     file: formData.get('file'),
   };
+  
+  // Handle empty file input
+  if (rawData.inputType === 'pdf' && (rawData.file as File)?.size === 0) {
+      rawData.file = undefined;
+  }
+
 
   const validatedFields = SummarizeSchema.safeParse(rawData);
 
@@ -110,25 +91,19 @@ export async function getSummary(formData: FormData): Promise<Result> {
     };
   }
   
-  const { inputType, outputType, language, summaryLength, text, url, file } = validatedFields.data;
+  const { outputType, language } = validatedFields.data;
   let contentToProcess = '';
 
   try {
-    switch (inputType) {
+    switch (validatedFields.data.inputType) {
       case 'text':
-        contentToProcess = text!;
+        contentToProcess = validatedFields.data.text;
         break;
       case 'pdf':
-         if (!file) {
-          return { summary: null, error: 'File PDF tidak ditemukan.', stats: null };
-        }
-        contentToProcess = await getTextFromPdf(file);
+        contentToProcess = await getTextFromPdf(validatedFields.data.file);
         break;
       case 'url':
-        if (!url) {
-          return { summary: null, error: 'URL tidak ditemukan.', stats: null };
-        }
-        contentToProcess = await getTextFromUrl(url);
+        contentToProcess = await getTextFromUrl(validatedFields.data.url);
         break;
       default:
         return { summary: null, error: 'Jenis input tidak valid.', stats: null };
