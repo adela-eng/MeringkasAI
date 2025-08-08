@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  serverComponentsExternalPackages: ['pdf-parse'],
   webpack: (config, { isServer }) => {
     if (isServer) {
         config.externals.push('pdf-parse');
