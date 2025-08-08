@@ -3,8 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
 import { BrainCircuit, Files, SlidersHorizontal, ArrowRight, CheckCircle, Linkedin, Twitter, Facebook } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+
 
 export default function Home() {
   const features = [
@@ -30,19 +31,51 @@ export default function Home() {
       name: 'Dr. Anya Sharma',
       title: 'Peneliti Akademik',
       quote: 'MeringkasAI telah mengubah cara saya bekerja. Saya bisa menghemat berjam-jam setiap minggu dan fokus pada analisis, bukan membaca.',
-      avatar: 'https://placehold.co/100x100.png',
     },
     {
       name: 'Budi Hartono',
       title: 'Mahasiswa Pascasarjana',
       quote: 'Sebagai mahasiswa, waktu sangat berharga. Aplikasi ini membantu saya memahami materi kuliah dan jurnal dengan cepat. Sangat direkomendasikan!',
-      avatar: 'https://placehold.co/100x100.png',
     },
-     {
+    {
       name: 'Citra Dewi',
       title: 'Analis Kebijakan',
       quote: 'Saya perlu menganalisis banyak dokumen setiap hari. MeringkasAI memberikan ringkasan yang akurat dan to-the-point.',
-      avatar: 'https://placehold.co/100x100.png',
+    },
+    {
+      name: 'Doni Saputra',
+      title: 'Content Creator',
+      quote: 'Alat ini luar biasa untuk riset cepat. Saya bisa mendapatkan intisari dari berbagai artikel dalam waktu singkat untuk materi konten saya.',
+    },
+    {
+      name: 'Elisa Wijaya',
+      title: 'Pengacara',
+      quote: 'Membantu saya meninjau dokumen hukum yang panjang dengan efisien. Sangat mempercepat proses kerja saya.',
+    },
+    {
+      name: 'Fajar Nugroho',
+      title: 'Product Manager',
+      quote: 'Kami menggunakan MeringkasAI untuk menganalisis feedback pengguna yang panjang. Hasilnya, kami bisa lebih cepat mengambil keputusan.',
+    },
+    {
+      name: 'Gita Lestari',
+      title: 'Jurnalis',
+      quote: 'Sangat berguna untuk memahami laporan dan siaran pers dengan cepat. Sebuah alat yang wajib dimiliki oleh setiap jurnalis.',
+    },
+    {
+      name: 'Hadi Santoso',
+      title: 'Konsultan Bisnis',
+      quote: 'Menghemat waktu saya dalam menganalisis laporan industri. Ringkasannya padat dan relevan.',
+    },
+    {
+      name: 'Indah Permata',
+      title: 'Siswa SMA',
+      quote: 'Membantu saya belajar untuk ujian dengan lebih efektif. Materi yang panjang jadi lebih mudah dipahami. Terima kasih!',
+    },
+    {
+      name: 'Joko Susilo',
+      title: 'Penerjemah',
+      quote: 'Sebelum menerjemahkan, saya gunakan alat ini untuk memahami konteks keseluruhan teks. Sangat membantu pekerjaan saya.',
     },
   ];
   
@@ -94,10 +127,10 @@ export default function Home() {
         <section className="py-20 md:py-32">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-              Hemat Waktu, Pahami Jurnal Ilmiah Lebih Cepat.
+              Dapatkan Intisari dari Teks Apapun, Seketika.
             </h1>
             <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
-              Meringkas dokumen PDF, DOCX, dan URL artikel secara otomatis dengan teknologi AI canggih.
+              Meringkas teks panjang, artikel, dokumen, dan lainnya secara otomatis dengan teknologi AI canggih.
             </p>
             <Button asChild size="lg" className="mt-8 text-lg">
               <Link href="/summarize">
@@ -109,25 +142,13 @@ export default function Home() {
         
         {/* 2. Problem & Solution Section */}
         <section className="py-20 md:py-24">
-            <div className="container mx-auto px-4">
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="text-center md:text-left">
-                        <h2 className="text-3xl md:text-4xl font-bold">Sering kewalahan membaca tumpukan jurnal ilmiah?</h2>
-                        <p className="mt-4 text-lg text-muted-foreground">Anda tidak sendirian. Kami membangun MeringkasAI untuk mengubah dokumen padat menjadi ringkasan yang mudah dicerna, sehingga Anda bisa fokus pada ide-ide besarnya.</p>
-                        <Button variant="outline" className="mt-6" asChild>
-                            <Link href="#features">Lihat Caranya Bekerja</Link>
-                        </Button>
-                    </div>
-                    <div>
-                        <Image
-                            src="https://placehold.co/600x400.png"
-                            alt="Ilustrasi produk MeringkasAI"
-                            width={600}
-                            height={400}
-                            className="rounded-xl shadow-2xl mx-auto"
-                            data-ai-hint="research analysis"
-                        />
-                    </div>
+            <div className="container mx-auto px-4 text-center">
+                <div className="max-w-3xl mx-auto">
+                    <h2 className="text-3xl md:text-4xl font-bold">Kewalahan dengan Teks yang Panjang?</h2>
+                    <p className="mt-4 text-lg text-muted-foreground">Anda tidak sendirian. Kami membangun MeringkasAI untuk mengubah dokumen padat dan artikel panjang menjadi ringkasan yang mudah dicerna, sehingga Anda bisa fokus pada ide-ide besarnya.</p>
+                    <Button variant="outline" className="mt-6" asChild>
+                        <Link href="#features">Lihat Caranya Bekerja</Link>
+                    </Button>
                 </div>
             </div>
         </section>
@@ -165,58 +186,47 @@ export default function Home() {
              <p className="mt-3 text-lg text-muted-foreground text-center max-w-xl mx-auto">
               Lihat apa kata mereka yang telah merasakan manfaat MeringkasAI.
             </p>
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full max-w-4xl mx-auto mt-12"
+            >
+              <CarouselContent>
                 {testimonials.map((testimonial, index) => (
-                    <Card key={index} className="flex flex-col justify-between">
-                        <CardContent className="pt-6">
-                            <p className="italic">"{testimonial.quote}"</p>
-                        </CardContent>
-                        <CardHeader className="flex-row items-center gap-4">
-                             <Avatar>
-                                <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint="person face" />
-                                <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <div>
-                                <CardTitle className="text-base">{testimonial.name}</CardTitle>
-                                <p className="text-sm text-muted-foreground">{testimonial.title}</p>
-                            </div>
-                        </CardHeader>
-                    </Card>
+                  <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1 h-full">
+                       <Card className="flex flex-col justify-between h-full">
+                          <CardContent className="pt-6">
+                              <p className="italic">"{testimonial.quote}"</p>
+                          </CardContent>
+                          <CardHeader>
+                              <div>
+                                  <CardTitle className="text-base">{testimonial.name}</CardTitle>
+                                  <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+                              </div>
+                          </CardHeader>
+                      </Card>
+                    </div>
+                  </CarouselItem>
                 ))}
-            </div>
-            <div className="mt-16 text-center">
-                <p className="text-muted-foreground mb-4">Digunakan oleh institusi terkemuka:</p>
-                <div className="flex justify-center items-center gap-8 md:gap-12 grayscale opacity-60">
-                    <span className="font-semibold text-lg">Universitas A</span>
-                    <span className="font-semibold text-lg">Riset Grup B</span>
-                    <span className="font-semibold text-lg">Lembaga C</span>
-                    <span className="font-semibold text-lg">Think Tank D</span>
-                </div>
-            </div>
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
           </div>
         </section>
         
         {/* 5. Case Study Section */}
         <section className="py-20 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
-                   <div>
-                        <Image
-                            src="https://placehold.co/600x400.png"
-                            alt="Grafik perbandingan waktu"
-                            width={600}
-                            height={400}
-                            className="rounded-xl shadow-2xl mx-auto"
-                            data-ai-hint="productivity chart"
-                        />
-                    </div>
-                    <div className="text-center md:text-left">
-                        <h2 className="text-3xl md:text-4xl font-bold">Studi Kasus: Produktivitas Meningkat Drastis</h2>
-                        <p className="mt-4 text-lg text-muted-foreground"><span className="font-bold">Sebelum:</span> Menghabiskan 3 jam untuk meringkas 1 jurnal ilmiah yang padat.</p>
-                        <p className="mt-2 text-lg text-muted-foreground"><span className="font-bold">Sesudah:</span> Hanya butuh 5 menit untuk mendapatkan inti sari dan poin-poin kunci.</p>
-                        <p className="mt-4 text-xl font-semibold text-primary">Hasil: Hemat waktu hingga 97%!</p>
-                    </div>
-              </div>
+          <div className="container mx-auto px-4 text-center">
+                <div className="max-w-3xl mx-auto">
+                    <h2 className="text-3xl md:text-4xl font-bold">Studi Kasus: Produktivitas Meningkat Drastis</h2>
+                    <p className="mt-4 text-lg text-muted-foreground"><span className="font-bold">Sebelum:</span> Menghabiskan berjam-jam untuk membaca dokumen yang padat.</p>
+                    <p className="mt-2 text-lg text-muted-foreground"><span className="font-bold">Sesudah:</span> Hanya butuh beberapa menit untuk mendapatkan inti sari dan poin-poin kunci.</p>
+                    <p className="mt-4 text-xl font-semibold text-primary">Hasil: Hemat waktu hingga 97%!</p>
+                </div>
           </div>
         </section>
 
@@ -299,5 +309,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
