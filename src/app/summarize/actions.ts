@@ -3,7 +3,7 @@
 import { generateContent } from '@/ai/flows/generate-content';
 import { z } from 'zod';
 import pdf from 'pdf-parse';
-import cheerio from 'cheerio';
+import * as cheerio from 'cheerio';
 
 const SummarizeSchema = z.object({
   inputType: z.enum(['text', 'pdf', 'url']),
