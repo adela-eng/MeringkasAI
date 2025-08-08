@@ -1,39 +1,90 @@
 "use client";
 
-import { useState, useTransition, useEffect } from 'react';
+import { useState, useTransition, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { Logo } from '@/components/logo';
 import { getSummary } from './actions';
 import { useToast } from "@/hooks/use-toast"
 import { Skeleton } from '@/components/ui/skeleton';
-import { Clipboard, Download, FileDown, FileText, Loader, Bot } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Input } from '@/components/ui/input';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Clipboard, Download, Loader, Bot, FileText, Link as LinkIcon, Upload } from 'lucide-react';
+
+type OutputType = "Ringkas" | "Poin Penting" | "Pertanyaan" | "Ide Konten";
+type Language = "Indonesia" | "Inggris" | "Arab";
+type InputType = 'text' | 'pdf' | 'url';
+
 
 export default function SummarizePage() {
-  const [sliderValue, setSliderValue] = useState([20]);
+  const [inputType, setInputType] = useState<InputType>('text');
   const [inputText, setInputText] = useState("");
+  const [inputUrl, setInputUrl] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [fileName, setFileName] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [outputType, setOutputType] = useState<OutputType>("Ringkas");
+  const [language, setLanguage] = useState<Language>("Indonesia");
+
   const [summary, setSummary] = useState("");
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
-  const handleSummarize = () => {
-    if (inputText.trim().length < 50) {
-      toast({
-        variant: "destructive",
-        title: "Teks Terlalu Pendek",
-        description: "Silakan masukkan setidaknya 50 karakter untuk diringkas.",
-      });
-      return;
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0];
+    if (selectedFile) {
+        if (selectedFile.type === 'application/pdf' && selectedFile.size <= 5 * 1024 * 1024) {
+            setFile(selectedFile);
+            setFileName(selectedFile.name);
+        } else {
+            toast({
+                variant: "destructive",
+                title: "File Tidak Valid",
+                description: "Silakan unggah file PDF dengan ukuran maksimal 5MB.",
+            });
+            setFile(null);
+            setFileName('');
+            if(fileInputRef.current) {
+                fileInputRef.current.value = "";
+            }
+        }
     }
+  };
 
+  const handleSummarize = () => {
     startTransition(async () => {
       const formData = new FormData();
-      formData.append('text', inputText);
-      formData.append('summaryLengthPercentage', String(sliderValue[0]));
+      formData.append('inputType', inputType);
+      formData.append('outputType', outputType);
+      formData.append('language', language);
 
+      let hasInput = false;
+
+      if (inputType === 'text' && inputText.trim().length >= 50) {
+        formData.append('text', inputText);
+        hasInput = true;
+      } else if (inputType === 'pdf' && file) {
+        formData.append('file', file);
+        hasInput = true;
+      } else if (inputType === 'url' && inputUrl.trim()) {
+        formData.append('url', inputUrl);
+        hasInput = true;
+      }
+
+      if (!hasInput) {
+        toast({
+          variant: "destructive",
+          title: "Input Tidak Ditemukan",
+          description: "Silakan masukkan teks, unggah PDF, atau berikan URL untuk diringkas.",
+        });
+        return;
+      }
+
+      setSummary(""); // Clear previous summary
       const result = await getSummary(formData);
 
       if (result.error) {
@@ -54,7 +105,7 @@ export default function SummarizePage() {
       navigator.clipboard.writeText(summary);
       toast({
         title: "Berhasil Disalin",
-        description: "Ringkasan telah disalin ke clipboard.",
+        description: "Hasil telah disalin ke clipboard.",
       });
     }
   };
@@ -65,7 +116,7 @@ export default function SummarizePage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'ringkasan.txt';
+    link.download = `${outputType.toLowerCase().replace(' ', '_')}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -86,40 +137,81 @@ export default function SummarizePage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-6 h-6" />
-                Teks Asli
+                Input Anda
               </CardTitle>
               <CardDescription>
-                Tempelkan teks Anda di bawah ini atau unggah file.
+                Pilih metode input: Teks, PDF, atau URL.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Textarea
-                placeholder="Mulai ketik atau tempelkan teks Anda di sini..."
-                className="min-h-[300px] lg:min-h-[400px] resize-y"
-                value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
-              />
-              <div className="space-y-2">
-                <Label htmlFor="summary-length">Panjang Ringkasan: {sliderValue[0]}%</Label>
-                <Slider
-                  id="summary-length"
-                  min={10}
-                  max={50}
-                  step={5}
-                  value={sliderValue}
-                  onValueChange={setSliderValue}
-                />
+              <Tabs value={inputType} onValueChange={(value) => setInputType(value as InputType)} className="w-full">
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="text">Teks</TabsTrigger>
+                  <TabsTrigger value="pdf">PDF</TabsTrigger>
+                  <TabsTrigger value="url">URL</TabsTrigger>
+                </TabsList>
+                <TabsContent value="text" className="mt-4">
+                  <Textarea
+                    placeholder="Mulai ketik atau tempelkan teks Anda di sini (minimal 50 karakter)..."
+                    className="min-h-[300px] lg:min-h-[400px] resize-y"
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                  />
+                </TabsContent>
+                <TabsContent value="pdf" className="mt-4">
+                   <div className="flex flex-col items-center justify-center min-h-[300px] lg:min-h-[400px] border-2 border-dashed rounded-lg p-6 text-center">
+                      <Upload className="w-12 h-12 text-muted-foreground mb-4" />
+                      <Label htmlFor="pdf-upload" className="mb-2 font-semibold text-primary cursor-pointer hover:underline">
+                        Pilih file PDF
+                      </Label>
+                      <Input id="pdf-upload" type="file" accept="application/pdf" className="hidden" onChange={handleFileChange} ref={fileInputRef} />
+                      <p className="text-sm text-muted-foreground">atau seret dan lepas file di sini</p>
+                      <p className="text-xs text-muted-foreground mt-2">Ukuran maks: 5MB</p>
+                      {fileName && <p className="mt-4 text-sm font-medium text-foreground">File Terpilih: {fileName}</p>}
+                    </div>
+                </TabsContent>
+                <TabsContent value="url" className="mt-4">
+                  <div className="flex flex-col items-center justify-center min-h-[300px] lg:min-h-[400px] space-y-4">
+                    <LinkIcon className="w-12 h-12 text-muted-foreground" />
+                    <Label htmlFor="url-input" className="text-lg">Masukkan URL Artikel</Label>
+                    <Input id="url-input" type="url" placeholder="https://contoh.com/artikel" value={inputUrl} onChange={e => setInputUrl(e.target.value)} className="max-w-md"/>
+                  </div>
+                </TabsContent>
+              </Tabs>
+               <div className="space-y-4 pt-4">
+                <div>
+                    <Label className="font-semibold">Jenis Output</Label>
+                    <RadioGroup value={outputType} onValueChange={(value) => setOutputType(value as OutputType)} className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+                        {(["Ringkas", "Poin Penting", "Pertanyaan", "Ide Konten"] as OutputType[]).map(type => (
+                            <div key={type} className="flex items-center">
+                                <RadioGroupItem value={type} id={`type-${type}`} />
+                                <Label htmlFor={`type-${type}`} className="ml-2 cursor-pointer">{type}</Label>
+                            </div>
+                        ))}
+                    </RadioGroup>
+                </div>
+                 <div>
+                    <Label className="font-semibold">Bahasa Output</Label>
+                    <RadioGroup value={language} onValueChange={(value) => setLanguage(value as Language)} className="grid grid-cols-3 gap-4 mt-2">
+                        {(["Indonesia", "Inggris", "Arab"] as Language[]).map(lang => (
+                             <div key={lang} className="flex items-center">
+                                <RadioGroupItem value={lang} id={`lang-${lang}`} />
+                                <Label htmlFor={`lang-${lang}`} className="ml-2 cursor-pointer">{lang}</Label>
+                            </div>
+                        ))}
+                    </RadioGroup>
+                </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button onClick={handleSummarize} disabled={isPending} className="w-full">
+              <Button onClick={handleSummarize} disabled={isPending} className="w-full text-lg font-semibold py-6 transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
                 {isPending ? (
                   <>
-                    <Loader className="mr-2 h-4 w-4 animate-spin" />
-                    Meringkas...
+                    <Loader className="mr-2 h-5 w-5 animate-spin" />
+                    Memproses...
                   </>
                 ) : (
-                  'Buat Ringkasan'
+                  'Buat Sekarang'
                 )}
               </Button>
             </CardFooter>
@@ -129,10 +221,10 @@ export default function SummarizePage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Bot className="w-6 h-6" />
-                Hasil Ringkasan
+                Hasil
               </CardTitle>
               <CardDescription>
-                Ringkasan yang dihasilkan AI akan muncul di sini.
+                Hasil yang dihasilkan AI akan muncul di sini.
               </CardDescription>
             </CardHeader>
             <CardContent className="relative">
@@ -144,23 +236,24 @@ export default function SummarizePage() {
                     <Skeleton className="h-4 w-full" />
                     <Skeleton className="h-4 w-[85%]" />
                     <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-[88%]" />
                   </div>
                 ) : summary ? (
                   <p className="whitespace-pre-wrap">{summary}</p>
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
                     <Bot className="w-12 h-12 mb-4" />
-                    <p>Ringkasan Anda akan ditampilkan di sini setelah diproses.</p>
+                    <p>Hasil Anda akan ditampilkan di sini setelah diproses.</p>
                   </div>
                 )}
               </div>
             </CardContent>
             <CardFooter className="flex justify-end gap-2">
-              <Button variant="outline" onClick={handleCopyToClipboard} disabled={!summary || isPending}>
+              <Button variant="outline" onClick={handleCopyToClipboard} disabled={!summary || isPending} className="transition-colors duration-200">
                 <Clipboard className="mr-2 h-4 w-4" />
                 Salin
               </Button>
-              <Button onClick={handleDownload} disabled={!summary || isPending}>
+              <Button onClick={handleDownload} disabled={!summary || isPending} className="transition-colors duration-200">
                 <Download className="mr-2 h-4 w-4" />
                 Unduh
               </Button>
