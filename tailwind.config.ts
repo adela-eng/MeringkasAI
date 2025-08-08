@@ -13,6 +13,7 @@ export default {
         body: ['Inter', 'sans-serif'],
         headline: ['Inter', 'sans-serif'],
         code: ['monospace'],
+        arabic: ['Noto Sans Arabic', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -95,5 +96,14 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    function ({ addUtilities }) {
+      addUtilities({
+        '.rtl': {
+          direction: 'rtl',
+        },
+      })
+    },
+  ],
 } satisfies Config;

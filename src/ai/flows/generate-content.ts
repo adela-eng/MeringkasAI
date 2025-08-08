@@ -51,9 +51,9 @@ Teks untuk Diproses:
 
 Instruksi berdasarkan Jenis Output:
 - Jika 'Ringkas': Buat ringkasan yang koheren dan padat dari teks.
-- Jika 'Poin Penting': Ekstrak dan sajikan poin-poin kunci dalam format daftar berpoin (bullet points), bukan dengan angka atau tanda hubung. Gunakan simbol seperti • atau *. Beri jarak satu baris kosong antar poin. Contoh:\n• Poin pertama.\n\n• Poin kedua.
+- Jika 'Poin Penting': Ekstrak dan sajikan poin-poin kunci dalam format daftar berpoin (bullet points). Selalu gunakan simbol • sebagai penanda. Beri jarak satu baris kosong antar poin. Contoh:\n• Poin pertama.\n\n• Poin kedua.
 - Jika 'Pertanyaan': Buat daftar pertanyaan relevan yang dapat dijawab oleh teks. Gunakan format daftar bernomor (contoh: 1., 2., 3., dst.) dan pastikan ada satu baris kosong di antara setiap pertanyaan. Jangan gunakan kurung siku atau kurung kurawal.
-- Jika 'Ide Konten': Hasilkan beberapa ide konten (misalnya, judul posting blog, tweet, atau topik diskusi) yang terinspirasi dari teks dalam format daftar berpoin (bullet points).
+- Jika 'Ide Konten': Hasilkan beberapa ide konten (misalnya, judul posting blog, tweet, atau topik diskusi) yang terinspirasi dari teks dalam format daftar berpoin (bullet points). Selalu gunakan simbol • sebagai penanda.
 
 Pastikan output akhir HANYA dalam bahasa '{{{language}}}' dan diformat dengan baik sesuai dengan jenis output yang diminta. Jangan menambahkan komentar atau teks tambahan di luar hasil yang diminta.`,
 });

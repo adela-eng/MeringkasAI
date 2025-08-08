@@ -105,9 +105,12 @@ export default function SummarizePage() {
         formData.append('text', inputText);
       } else if (inputType === 'url') {
         formData.append('url', inputUrl);
-      } else if (inputType === 'pdf' && file) {
-        formData.append('file', file);
+      } else if (inputType === 'pdf') {
+        if (file) {
+          formData.append('file', file);
+        }
       }
+
 
       setSummary(""); // Clear previous summary
       setStats(null);
@@ -267,7 +270,12 @@ export default function SummarizePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="relative">
-                <div className="min-h-[250px] lg:min-h-[300px] p-4 border rounded-md bg-secondary/50 overflow-y-auto">
+                <div 
+                  className={cn(
+                    "min-h-[250px] lg:min-h-[300px] p-4 border rounded-md bg-secondary/50 overflow-y-auto",
+                    language === 'Arab' && 'rtl font-arabic'
+                  )}
+                >
                   {isPending ? (
                     <div className="space-y-4">
                       <Skeleton className="h-4 w-full" />
