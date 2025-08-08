@@ -96,9 +96,18 @@ export default function SummarizePage() {
 
       let hasInput = false;
 
-      if (inputType === 'text' && inputText.trim().length >= 50) {
-        formData.append('text', inputText);
-        hasInput = true;
+      if (inputType === 'text') {
+        if (inputText.trim().length >= 50) {
+            formData.append('text', inputText);
+            hasInput = true;
+        } else {
+            toast({
+                variant: "destructive",
+                title: "Input Tidak Cukup",
+                description: "Teks harus memiliki setidaknya 50 karakter.",
+            });
+            return;
+        }
       } else if (inputType === 'pdf' && file) {
         formData.append('file', file);
         hasInput = true;

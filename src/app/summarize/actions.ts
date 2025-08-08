@@ -12,7 +12,23 @@ const SummarizeSchema = z.object({
   text: z.string().optional(),
   url: z.string().url({ message: "URL tidak valid." }).optional(),
   file: z.instanceof(File).optional(),
+}).refine(data => {
+    if (data.inputType === 'text') {
+        return data.text && data.text.trim().length >= 50;
+    }
+    if (data.inputType === 'url') {
+        return data.url && data.url.trim().length > 0;
+    }
+    if (data.inputType === 'pdf') {
+        // Since PDF is disabled, we can return true or handle as needed
+        return true; 
+    }
+    return true;
+}, {
+    message: "Teks harus memiliki setidaknya 50 karakter.",
+    path: ['text'],
 });
+
 
 type Result = {
   summary: string | null;
@@ -61,7 +77,7 @@ export async function getSummary(formData: FormData): Promise<Result> {
     const errorMessages = Object.values(validatedFields.error.flatten().fieldErrors).flat();
     return {
       summary: null,
-      error: errorMessages.join(' '),
+      error: errorMessages.join(' ') || "Input tidak valid.",
       stats: null,
     };
   }
@@ -72,10 +88,7 @@ export async function getSummary(formData: FormData): Promise<Result> {
   try {
     switch (inputType) {
       case 'text':
-        if (!text || text.trim().length < 50) {
-          return { summary: null, error: 'Teks harus memiliki setidaknya 50 karakter.', stats: null };
-        }
-        contentToProcess = text;
+        contentToProcess = text!;
         break;
       case 'pdf':
          return { summary: null, error: 'Maaf, fitur unggah PDF sedang dalam perbaikan. Silakan gunakan input teks atau URL.', stats: null };
