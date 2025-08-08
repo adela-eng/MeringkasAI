@@ -216,7 +216,7 @@ export default function SummarizePage() {
               
                <div className="space-y-6 pt-4 border-t">
                  <div>
-                    <Label className="font-semibold text-base">Jenis Output</Label>
+                    <Label className="font-semibold text-base">Jenis Konteks</Label>
                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
                         {outputTypes.map(type => (
                             <Button key={type.value} variant={outputType === type.value ? 'default' : 'outline'} onClick={() => setOutputType(type.value)} className="w-full justify-start h-12 text-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
@@ -226,7 +226,7 @@ export default function SummarizePage() {
                     </div>
                 </div>
                  <div>
-                    <Label className="font-semibold text-base">Bahasa Output</Label>
+                    <Label className="font-semibold text-base">Bahasa</Label>
                     <div className="grid grid-cols-3 gap-3 mt-2">
                         {languageOptions.map(lang => (
                              <Button key={lang.value} variant={language === lang.value ? 'default' : 'outline'} onClick={() => setLanguage(lang.value)} className="w-full justify-center h-12 text-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
