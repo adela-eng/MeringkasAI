@@ -125,7 +125,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="py-16 md:py-24">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.2]">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-snug">
               Dapatkan Ringkasan Teks Apapun, Secepat Kilat.
             </h1>
             <p className="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
