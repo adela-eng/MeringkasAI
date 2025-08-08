@@ -116,7 +116,7 @@ export default function Home() {
             <Link href="#pricing" className="transition-colors hover:text-primary">Harga</Link>
           </nav>
           <div className="flex items-center space-x-4">
-             <Button variant="ghost" asChild><Link href="#">Masuk</Link></Button>
+             <Button asChild><Link href="/summarize">Masuk</Link></Button>
           </div>
         </div>
       </header>
