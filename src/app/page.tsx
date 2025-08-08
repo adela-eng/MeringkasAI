@@ -109,7 +109,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       {/* 1. Header Section */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
           <Logo />
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
             <Link href="#features" className="transition-colors hover:text-primary">Fitur</Link>
@@ -124,7 +124,7 @@ export default function Home() {
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="py-16 md:py-24">
-          <div className="container mx-auto px-4 text-center">
+          <div className="container mx-auto px-4 md:px-6 text-center">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-snug">
               Dapatkan Ringkasan Teks Apapun, Secepat Kilat.
             </h1>
@@ -141,7 +141,7 @@ export default function Home() {
         
         {/* 2. Problem & Solution Section */}
         <section className="py-20 md:py-24">
-            <div className="container mx-auto px-4 text-center">
+            <div className="container mx-auto px-4 md:px-6 text-center">
                 <div className="max-w-3xl mx-auto">
                     <h2 className="text-3xl md:text-4xl font-bold">Kewalahan dengan Teks yang Panjang?</h2>
                     <p className="mt-4 text-lg text-muted-foreground">Anda tidak sendirian. Kami membangun MeringkasAI untuk mengubah dokumen padat dan artikel panjang menjadi ringkasan yang mudah dicerna, sehingga Anda bisa fokus pada ide-ide besarnya.</p>
@@ -155,7 +155,7 @@ export default function Home() {
 
         {/* 3. Features & Benefits Section */}
         <section id="features" className="py-20 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 md:px-6">
             <h2 className="text-3xl md:text-4xl font-bold text-center">Fitur Andalan Kami</h2>
             <p className="mt-3 text-lg text-muted-foreground text-center max-w-xl mx-auto">
               Dirancang untuk efisiensi dan kemudahan, memberdayakan penelitian Anda.
@@ -180,7 +180,7 @@ export default function Home() {
 
         {/* 4. Social Proof Section */}
         <section className="py-20 md:py-24">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 md:px-6">
              <h2 className="text-3xl md:text-4xl font-bold text-center">Dipercaya oleh Para Profesional</h2>
              <p className="mt-3 text-lg text-muted-foreground text-center max-w-xl mx-auto">
               Lihat apa kata mereka yang telah merasakan manfaat MeringkasAI.
@@ -219,7 +219,7 @@ export default function Home() {
         
         {/* 5. Case Study Section */}
         <section className="py-20 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4 text-center">
+          <div className="container mx-auto px-4 md:px-6 text-center">
                 <div className="max-w-3xl mx-auto">
                     <h2 className="text-3xl md:text-4xl font-bold">Studi Kasus: Produktivitas Meningkat Drastis</h2>
                     <p className="mt-4 text-lg text-muted-foreground"><span className="font-bold">Sebelum:</span> Menghabiskan berjam-jam untuk membaca dokumen yang padat.</p>
@@ -231,7 +231,7 @@ export default function Home() {
 
         {/* 6. Pricing Section */}
         <section id="pricing" className="py-20 md:py-24">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 md:px-6">
             <h2 className="text-3xl md:text-4xl font-bold text-center">Pilih Paket yang Tepat untuk Anda</h2>
              <p className="mt-3 text-lg text-muted-foreground text-center max-w-xl mx-auto">
               Mulai gratis, tingkatkan sesuai kebutuhan. Harga transparan tanpa biaya tersembunyi.
@@ -268,7 +268,7 @@ export default function Home() {
 
       {/* 7. Footer */}
       <footer className="py-12 border-t bg-secondary">
-        <div className="container mx-auto px-4 text-center">
+        <div className="container mx-auto px-4 md:px-6 text-center">
             <div className="grid md:grid-cols-4 gap-8 text-left">
                 <div>
                     <Logo />

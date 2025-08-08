@@ -157,12 +157,12 @@ export default function SummarizePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="py-4 px-4 sm:px-6 md:px-8 border-b sticky top-0 bg-background/80 backdrop-blur-sm z-10">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 md:px-6">
           <Logo />
         </div>
       </header>
 
-      <main className="flex-grow container mx-auto p-4 md:p-8">
+      <main className="flex-grow container mx-auto p-4 md:px-6 md:py-8">
         <div className="grid gap-8 lg:grid-cols-2">
           <Card className="shadow-lg">
             <CardHeader>
