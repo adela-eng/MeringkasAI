@@ -126,7 +126,7 @@ export default function Home() {
         <section className="py-20 md:py-32">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-              Dapatkan Intisari dari Teks Apapun, Seketika.
+              Dapatkan Ringkasan Teks Apapun, Secepat Kilat.
             </h1>
             <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
               Meringkas teks panjang, artikel, dokumen, dan lainnya secara otomatis dengan teknologi AI canggih.
