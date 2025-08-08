@@ -13,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Input } from '@/components/ui/input';
 import { Slider } from "@/components/ui/slider"
 import { cn } from '@/lib/utils';
-import { Clipboard, Download, Loader, Bot, FileText, Link as LinkIcon, Upload, MessageSquareQuote, ListOrdered, Lightbulb, HelpCircle, Languages, BookText, Percent, ArrowRight } from 'lucide-react';
+import { Clipboard, Download, Loader, Bot, FileText, Link as LinkIcon, Upload, MessageSquareQuote, ListOrdered, Lightbulb, HelpCircle, BookText, Percent, ArrowRight } from 'lucide-react';
 
 type OutputType = "Ringkas" | "Poin Penting" | "Pertanyaan" | "Ide Konten";
 type Language = "Indonesia" | "Inggris" | "Arab";
@@ -33,10 +33,10 @@ const outputTypes: { value: OutputType, label: string, icon: ReactNode }[] = [
     { value: "Ide Konten", label: "Ide Konten", icon: <Lightbulb className="w-5 h-5" /> },
 ];
 
-const languageOptions: { value: Language, label: string, icon: ReactNode }[] = [
-    { value: "Indonesia", label: "Indonesia", icon: <span className="text-lg">🇮🇩</span> },
-    { value: "Inggris", label: "Inggris", icon: <span className="text-lg">🇬🇧</span> },
-    { value: "Arab", label: "Arab", icon: <span className="text-lg">🇸🇦</span> },
+const languageOptions: { value: Language, label: string }[] = [
+    { value: "Indonesia", label: "Indonesia" },
+    { value: "Inggris", label: "Inggris" },
+    { value: "Arab", label: "Arab" },
 ];
 
 const StatCard = ({ icon, label, value, className }: StatCardProps) => (
@@ -230,7 +230,7 @@ export default function SummarizePage() {
                     <div className="grid grid-cols-3 gap-3 mt-2">
                         {languageOptions.map(lang => (
                              <Button key={lang.value} variant={language === lang.value ? 'default' : 'outline'} onClick={() => setLanguage(lang.value)} className="w-full justify-center h-12 text-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
-                                {lang.icon} <span className="ml-2">{lang.label}</span>
+                                <span>{lang.label}</span>
                              </Button>
                         ))}
                     </div>
