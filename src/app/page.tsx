@@ -128,10 +128,10 @@ export default function Home() {
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
               Dapatkan Ringkasan Teks Apapun, Secepat Kilat.
             </h1>
-            <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+            <p className="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
               Meringkas teks panjang, artikel, dokumen, dan lainnya secara otomatis dengan teknologi AI canggih.
             </p>
-            <Button asChild size="lg" className="mt-8 text-lg">
+            <Button asChild size="lg" className="mt-10 text-lg">
               <Link href="/summarize">
                 Coba Gratis Sekarang <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
