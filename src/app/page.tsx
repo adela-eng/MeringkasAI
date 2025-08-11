@@ -213,8 +213,8 @@ export default function Home() {
                 <p className="mt-4 text-lg text-muted-foreground">
                     Jika Anda merasa MeringkasAI bermanfaat dan ingin mendukung pengembangan fitur-fitur baru yang lebih canggih, Anda dapat memberikan dukungan melalui Trakteer. Setiap dukungan sangat berarti bagi kami!
                 </p>
-                <div className="mt-8">
-                   <a href="https://trakteer.id/MeringkasAI" target="_blank" rel="noopener noreferrer">
+                <div className="mt-8 flex justify-center">
+                   <a href="https://trakteer.id/MeringkasAI" target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-300 ease-in-out hover:scale-105">
                       <Image 
                         src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" 
                         height={60}
