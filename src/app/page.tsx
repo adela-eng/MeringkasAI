@@ -1,8 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
-import { BrainCircuit, Files, SlidersHorizontal, ArrowRight, CheckCircle, Linkedin, Twitter, Facebook } from 'lucide-react';
+import { BrainCircuit, Files, SlidersHorizontal, ArrowRight, CheckCircle, Linkedin, Twitter, Facebook, Heart } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
@@ -78,32 +79,6 @@ export default function Home() {
       quote: 'Sebelum menerjemahkan, saya gunakan alat ini untuk memahami konteks keseluruhan teks. Sangat membantu pekerjaan saya.',
     },
   ];
-  
-  const pricingTiers = [
-    {
-      name: 'Gratis',
-      price: 'Rp 0',
-      description: 'Coba dan rasakan kemudahannya.',
-      features: ['3 ringkasan per hari', 'Panjang teks maks. 1.000 kata', 'Dukungan standar'],
-      cta: 'Mulai Gratis',
-    },
-    {
-      name: 'Premium',
-      price: 'Rp 75.000',
-      description: 'Untuk pelajar dan profesional.',
-      features: ['Ringkasan tak terbatas', 'Panjang teks maks. 10.000 kata', 'Upload file PDF & DOCX', 'Dukungan prioritas'],
-      cta: 'Pilih Paket Premium',
-      popular: true,
-    },
-    {
-      name: 'Pro',
-      price: 'Rp 200.000',
-      description: 'Fitur canggih untuk tim.',
-      features: ['Semua di Premium', 'Analisis multi-dokumen', 'Integrasi API', 'Dukungan khusus'],
-      cta: 'Pilih Paket Pro',
-    },
-  ];
-
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -113,7 +88,7 @@ export default function Home() {
           <Logo />
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
             <Link href="#features" className="transition-colors hover:text-primary">Fitur</Link>
-            <Link href="#pricing" className="transition-colors hover:text-primary">Harga</Link>
+            <Link href="#support" className="transition-colors hover:text-primary">Support</Link>
           </nav>
           <div className="flex items-center space-x-4">
              <Button asChild><Link href="/summarize">Masuk</Link></Button>
@@ -229,37 +204,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Pricing Section */}
-        <section id="pricing" className="py-20 md:py-24">
-          <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center">Pilih Paket yang Tepat untuk Anda</h2>
-             <p className="mt-3 text-lg text-muted-foreground text-center max-w-xl mx-auto">
-              Mulai gratis, tingkatkan sesuai kebutuhan. Harga transparan tanpa biaya tersembunyi.
-            </p>
-            <div className="mt-12 grid gap-8 md:grid-cols-3 items-start">
-              {pricingTiers.map((tier) => (
-                <Card key={tier.name} className={`flex flex-col ${tier.popular ? 'border-primary border-2 shadow-primary/20 shadow-lg' : ''}`}>
-                  {tier.popular && <div className="text-center py-1 bg-primary text-primary-foreground text-sm font-bold rounded-t-lg">Paling Populer</div>}
-                  <CardHeader className="text-center">
-                    <CardTitle className="text-2xl">{tier.name}</CardTitle>
-                    <p className="text-4xl font-bold">{tier.price}<span className="text-lg font-normal text-muted-foreground">/bulan</span></p>
-                    <p className="text-muted-foreground">{tier.description}</p>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <ul className="space-y-3">
-                      {tier.features.map((feature, i) => (
-                        <li key={i} className="flex items-center gap-3">
-                          <CheckCircle className="w-5 h-5 text-green-500" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                  <div className="p-6 pt-0">
-                    <Button className="w-full" variant={tier.popular ? 'default' : 'outline'}>{tier.cta}</Button>
-                  </div>
-                </Card>
-              ))}
+        {/* 6. Support Section */}
+        <section id="support" className="py-20 md:py-24">
+          <div className="container mx-auto px-4 md:px-6 text-center">
+            <div className="max-w-2xl mx-auto">
+                <Heart className="w-16 h-16 text-red-500 mx-auto mb-6"/>
+                <h2 className="text-3xl md:text-4xl font-bold">Dukung Pengembangan MeringkasAI</h2>
+                <p className="mt-4 text-lg text-muted-foreground">
+                    Jika Anda merasa MeringkasAI bermanfaat dan ingin mendukung pengembangan fitur-fitur baru yang lebih canggih, Anda dapat memberikan dukungan melalui Trakteer. Setiap dukungan sangat berarti bagi kami!
+                </p>
+                <div className="mt-8">
+                   <a href="https://trakteer.id/MeringkasAI" target="_blank" rel="noopener noreferrer">
+                      <Image 
+                        src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" 
+                        height={60}
+                        width={217} 
+                        style={{border: '0px', height: '60px', width: 'auto'}} 
+                        alt="Trakteer"
+                        data-ai-hint="logo"
+                      />
+                    </a>
+                </div>
             </div>
           </div>
         </section>
@@ -278,7 +243,7 @@ export default function Home() {
                     <h4 className="font-semibold">Produk</h4>
                     <ul className="space-y-2 mt-4 text-muted-foreground">
                         <li><Link href="#features" className="hover:text-primary">Fitur</Link></li>
-                        <li><Link href="#pricing" className="hover:text-primary">Harga</Link></li>
+                        <li><Link href="#support" className="hover:text-primary">Support</Link></li>
                         <li><Link href="#" className="hover:text-primary">Demo</Link></li>
                     </ul>
                 </div>
